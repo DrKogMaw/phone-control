@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" UpgradeCode="49B78B91-C128-4E28-96C2-462B324531F8"
+           Name="Phone Control" Language="1033" Version="1.0.1" Manufacturer="Phone Control">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" Platform="x64" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Phone Control is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="PhoneIcon" SourceFile="PhoneControl.ico" />
+    <Property Id="ARPPRODUCTICON" Value="PhoneIcon" />
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder" />
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="UserPrograms" Name="Programs">
+          <Directory Id="INSTALLDIR" Name="Phone Control">
+            <Component Id="Controller" Guid="7F2B20EE-DB85-448E-B1D9-72A654AC4B73" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\LocalPhoneControl\Desktop" Name="Installed" Value="1" Type="integer" KeyPath="yes" />
+              <File Id="ControllerExe" Source="Phone Control.exe" />
+              <Shortcut Id="StartShortcut" Directory="ProgramMenuFolder" Name="Phone Control" Target="[#ControllerExe]" WorkingDirectory="INSTALLDIR" Icon="PhoneIcon" />
+              <RemoveFolder Id="CleanAppFolder" On="uninstall" />
+              <RemoveFolder Id="CleanEmptyProgramsFolder" Directory="UserPrograms" On="uninstall" />
+            </Component>
+            <Directory Id="ToolsFolder" Name="tools">
+              <Directory Id="MirrorFolder" Name="scrcpy-win64-v5.0.1">
+                <Component Id="AndroidTools" Guid="E54097D8-08CD-4957-85CA-F99A69F41744" Win64="yes">
+                  <RegistryValue Root="HKCU" Key="Software\LocalPhoneControl\Desktop" Name="Tools" Value="5.0.1" Type="string" KeyPath="yes" />
+                  <File Source="$(var.Tools)\adb.exe" />
+                  <File Source="$(var.Tools)\AdbWinApi.dll" />
+                  <File Source="$(var.Tools)\AdbWinUsbApi.dll" />
+                  <File Source="$(var.Tools)\avcodec-63.dll" />
+                  <File Source="$(var.Tools)\avformat-63.dll" />
+                  <File Source="$(var.Tools)\avutil-61.dll" />
+                  <File Source="$(var.Tools)\disconnected.png" />
+                  <File Source="$(var.Tools)\libusb-1.0.dll" />
+                  <File Source="$(var.Tools)\LICENSE.txt" />
+                  <File Source="$(var.Tools)\scrcpy-server" />
+                  <File Source="$(var.Tools)\scrcpy.exe" />
+                  <File Source="$(var.Tools)\scrcpy.png" />
+                  <File Source="$(var.Tools)\SDL3.dll" />
+                  <File Source="$(var.Tools)\swresample-7.dll" />
+                  <RemoveFolder Id="CleanMirrorFolder" On="uninstall" />
+                  <RemoveFolder Id="CleanToolsFolder" Directory="ToolsFolder" On="uninstall" />
+                </Component>
+              </Directory>
+            </Directory>
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="DesktopApp" Title="Phone Control" Level="1">
+      <ComponentRef Id="Controller" />
+      <ComponentRef Id="AndroidTools" />
+    </Feature>
+  </Product>
+</Wix>
