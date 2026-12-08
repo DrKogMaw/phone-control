@@ -1,6 +1,6 @@
 # Phone Control
 
-Download the Windows installer from [Releases](../../releases/latest).
+Download [Phone Control 1.0.1 for Windows x64](https://github.com/DrKogMaw/phone-control/raw/refs/heads/main/downloads/Phone-Control-1.0.1-x64.msi). The installer’s SHA-256 is `562889152191d0811bce1d49bc2caafb3ddcb17b6fddbb101688dc9a5aeb3715`.
 
 Double-click **Phone Control Setup.msi** on a 64-bit Windows PC, then open **Phone Control** from Start. The installer includes the graphical controller and Android tools. Windows Settings → Apps → Installed apps lets you uninstall it. The portable GUI is **Phone Control.exe** with the adjacent **tools** folder. The PC and Android 11 or newer phone must be on the same local network and able to reach one another. A wired PC can use the same LAN as a Wi-Fi phone.
 
